@@ -44,3 +44,18 @@ Widget A에 하위 Widget이있는 경우 A의 Context는 직접 하위 Context�
 이 Statement를 보면 알 수 있듯이 child context에서 ancestor widget을 쉽게 찾을 수 있다.  
 Parent context에서 descendant widget을 찾을 수도 있지만 비효율적이다.
 
+
+그럼 다시 예제로 돌아가서,
+
+<p>
+<img src="https://engineering.liefery.com/images/posts/flutter/login_screen.png" width="200" />
+<img src="https://engineering.liefery.com/images/posts/flutter/arrow.png" width="50" />
+<img src="https://engineering.liefery.com/images/posts/flutter/full_screen_no_snackbar.png" width="200" />
+</p>
+
+```dart
+class MyDocumentsScreen extends StatelessWidget {
+  build(BuildContext context) {
+    //context is login screen
+ }
+```
