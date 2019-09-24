@@ -56,6 +56,28 @@ Parent context에서 descendant widget을 찾을 수도 있지만 비효율적�
 ```dart
 class MyDocumentsScreen extends StatelessWidget {
   build(BuildContext context) {
-    //context is login screen
- }
+  // context is login screen
+}
+```
+
+Scaffold를 생성했더라도 build method의 BuildContext는 현재 widget이 아니라 Parent(Login screen, without scaffold)입니다.  
+결과적으로 Scaffold.of(context)는 Scaffold를 찾지 못하고 오류를 발생시킵니다.
+
+# Solution
+```dart
+class MyDocumentsScreen extends StatelessWidget {
+   build(BuildContext context) {
+    return Scaffold(
+        appBar: AppBar(
+          title: Text('My documents'),
+        ),
+        body: Builder( //body now wrapped in a Builder
+          builder: (context) => // new BuildContext has a reference to the scaffold
+           RaisedButton(
+                child: Text('Save all'),
+                onPressed: () => Scaffold.of(context).showSnackBar(mySnackBar),
+              ),
+        ));
+  }
+}
 ```
