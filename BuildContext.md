@@ -1,19 +1,3 @@
-# Context  
-> 빌드 된 모든 widget의 트리 구조 내에서 widget의 위치에 대한 참조  
-
-Context는 하나의 Widget에만 속하며, 
-Widget A에 하위 Widget이있는 경우 A의 Context는 직접 하위 Context의 상위 Context가 된다.  
-(widget 트리와 동일한 구조)  
-
-![](https://www.didierboelens.com/images/state_basic_context_tree.png)  
-
-위 다이어그램에서 색칠된 사각형으로 구분된 부분이 context이다.  
-이 Statement를 보면 알 수 있듯이 child context에서 ancestor widget을 쉽게 찾을 수 있다.  
-Parent context에서 descendant widget을 찾을 수도 있지만 비효율적이다.
-
-
-
-
 # Creating and Displaying a snackbar
 
 Snackbar를 화면에 표시하려면 Scaffold.of를 사용하여 scaffold에 대한 참조를 가져와야 합니다.  
@@ -47,3 +31,16 @@ class MyDocumentsScreen extends StatelessWidget {
 `Scaffold.of(context)`는 주어진 buildContext에서 가장 가까운 ancestor scaffold를 반환합니다.  of는 Flutter의 여러 위치에서 사용할 수 있습니다.
 
 # BuildContext
+# Context  
+> 빌드 된 모든 widget의 트리 구조 내에서 widget의 위치에 대한 참조  
+
+Context는 하나의 Widget에만 속하며, 
+Widget A에 하위 Widget이있는 경우 A의 Context는 직접 하위 Context의 상위 Context가 된다.  
+(widget 트리와 동일한 구조)  
+
+![](https://www.didierboelens.com/images/state_basic_context_tree.png)  
+
+위 다이어그램에서 색칠된 사각형으로 구분된 부분이 context이다.  
+이 Statement를 보면 알 수 있듯이 child context에서 ancestor widget을 쉽게 찾을 수 있다.  
+Parent context에서 descendant widget을 찾을 수도 있지만 비효율적이다.
+
